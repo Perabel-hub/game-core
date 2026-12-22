@@ -12,11 +12,11 @@ Node.js 22.16 이상에서 `npm ci` 후 `npm test`를 실행한다. 게임 규�
 
 ## 서버에 적용
 
-독립적인 Docker 빌드를 위해 비공개 패키지를 npm tarball로 배포한다. 패키지 압축 파일과 무결성 값이 기록된 잠금 파일을 함께 커밋한다. 게임 서버에서 별도의 레지스트리 토큰이나 game-core 체크아웃이 필요하지 않다.
+게임 서버는 GitHub의 비공개 `Perabel-hub/game-core` 저장소에서 npm Git 의존성을 직접 설치한다. 각 서버의 package.json 및 package-lock.json은 동일한 전체 커밋 SHA를 고정한다. `prepare` 스크립트에서 TypeScript를 빌드하므로 별도 dist 커밋이나 로컬 압축 파일이 필요하지 않다.
 
-1. 변경 후 `npm version patch --no-git-tag-version`으로 새 버전을 만든다. 호환성이 달라지면 적절한 버전을 선택한다.
-2. 같은 상위 폴더에 있는 체스 서버에 먼저 `npm run sync -- chess`로 배포 파일을 갱신한다.
-3. 체스 저장소에서 `npm ci`, `npm test`, 테스트용 NATS를 연결한 `npm run test:nats`를 실행한다.
-4. `npm run sync`로 6개 서버를 갱신하거나 `npm run sync -- go poker`처럼 대상만 지정한다. 각 저장소에서 설치와 테스트를 반복하고 커밋한다.
+1. GitHub에 접근 가능한 로컬 Git 인증(읽기 권한)을 준비한다.
+2. game-core 테스트를 통과한 커밋을 master에 먼저 push한다.
+3. 필요하면 동일 상위 폴더에서 `npm run sync -- chess` 또는 `npm run sync`로 게임 서버의 Git 의존성을 갱신한다.
+4. 게임 서버에서 `npm ci`, `npm test`, `npm run test:nats`를 실행하고 게임 저장소를 커밋한다.
 
-sync는 패키지와 의존성 명세만 갱신한다. 실행 중인 서버를 재시작하지 않는다. 롤백할 때는 해당 서버의 vendor와 package.json, package-lock.json 및 어댑터를 함께 이전 커밋으로 되돌린다.
+CI는 `GAME_CORE_READ_TOKEN`을 사용하며, 운영 Docker 빌드 인증 설정은 backend의 GAME_CORE.md를 참고한다. 토큰을 Git URL이나 package.json/lockfile에 포함하지 않는다. 롤백은 해당 게임 서버의 이전 커밋 SHA와 잠금 파일을 함께 복원하여 수행한다.

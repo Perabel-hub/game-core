@@ -15,7 +15,7 @@ jobs:
       - run: npm test
       - run: npm pack --dry-run
       - name: Notify backend to synchronize games
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ secrets.GAME_CORE_SYNC_TOKEN }}
         run: |
