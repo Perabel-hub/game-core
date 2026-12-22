@@ -14,3 +14,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm pack --dry-run
+      - name: Notify backend to synchronize games
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GAME_CORE_SYNC_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::warning::GAME_CORE_SYNC_TOKEN missing; backend scheduled sync is the fallback."
+            exit 0
+          fi
+          gh api --method POST repos/Perabel-hub/backend/dispatches -f event_type=game-core-updated
