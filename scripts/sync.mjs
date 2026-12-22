@@ -9,7 +9,7 @@ const selected = process.argv.length > 2 ? [...new Set(process.argv.slice(2))] :
 const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Invalid game-core commit SHA.');
 const dependency = '@perabel-hub/game-core';
-const spec = 'git+https://github.com/Perabel-hub/game-core.git#' + sha;
+const spec = 'github:Perabel-hub/game-core#' + sha;
 for (const name of selected) {
   if (!names.includes(name)) throw new Error('Unknown game: ' + name);
   const dir = resolve(root, '..', name + '-server');
@@ -17,7 +17,7 @@ for (const name of selected) {
   if (pkg.name !== '@perabel/' + name + '-server') throw new Error('Unexpected package: ' + dir);
   const lock = JSON.parse(readFileSync(resolve(dir, 'package-lock.json'), 'utf8'));
   const previous = pkg.dependencies[dependency];
-  if (!/^git\+https:\/\/github\.com\/Perabel-hub\/game-core\.git#[a-f0-9]{40}$/.test(previous)) {
+  if (!/^(?:github:Perabel-hub\/game-core|git\+https:\/\/github\.com\/Perabel-hub\/game-core\.git)#[a-f0-9]{40}$/.test(previous)) {
     throw new Error('Migrate this repository to a Git dependency before automatic updates: ' + dir);
   }
   const installed = lock.packages['node_modules/' + dependency];
