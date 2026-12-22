@@ -1,9 +1,9 @@
 export const PROTOCOL_VERSION = 1;
-export const SUBJECT_PREFIX = 'perabel.games.v' + PROTOCOL_VERSION;
+export const SUBJECT_PREFIX = "perabel.games.v" + PROTOCOL_VERSION;
 
 export function commandSubject(game: string) {
-  if (!/^[a-z][a-z0-9-]*$/.test(game)) throw new Error('Invalid game type.');
-  return SUBJECT_PREFIX + '.' + game + '.command';
+  if (!/^[a-z][a-z0-9-]*$/.test(game)) throw new Error("Invalid game type.");
+  return SUBJECT_PREFIX + "." + game + ".command";
 }
 
 // "watting" is the spelling on the existing v1 wire protocol.
@@ -23,7 +23,7 @@ export interface RoomBase<GameType extends string = string> {
   }[];
   players: string[];
   spectatorIds: string[];
-  status: 'watting' | 'playing';
+  status: "watting" | "playing";
   readyPlayerIds: string[];
   gameType: GameType;
   returnedIds?: string[];
@@ -31,9 +31,12 @@ export interface RoomBase<GameType extends string = string> {
   disconnected?: Record<string, number>;
 }
 
-export interface GameRequest<Room extends RoomBase, Operation extends string = string> {
+export interface GameRequest<
+  Room extends RoomBase,
+  Operation extends string = string,
+> {
   version: typeof PROTOCOL_VERSION;
-  gameType: Room['gameType'];
+  gameType: Room["gameType"];
   operation: Operation;
   room: Room;
   actor: string;

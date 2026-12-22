@@ -1,16 +1,21 @@
 {
   "name": "@perabel-hub/game-core",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "description": "Shared Perabel game worker and v1 protocol",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Perabel-hub/game-core.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "engines": {
     "node": ">=22.16"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test test/*.test.mjs",
-    "sync": "npm test && node scripts/sync.mjs",
     "prepack": "npm run build"
   },
   "dependencies": {
