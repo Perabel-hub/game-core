@@ -4,7 +4,8 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const names = ['chess', 'go', 'gomoku', 'janggi', 'othello', 'poker'];
+const names = ['chess', 'go', 'gomoku', 'janggi', 'othello', 'poker',
+  'yacht', 'skullking', 'tichu', 'mahjong', 'yutnori', 'mighty', 'dixit', 'quoridor'];
 const selected = process.argv.length > 2 ? [...new Set(process.argv.slice(2))] : names;
 const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Invalid game-core commit SHA.');
