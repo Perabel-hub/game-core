@@ -87,3 +87,17 @@ test('reads lists of distinct known items', () => {
   for (const bad of [null, [1, 1], [4], ['1']]) assert.throws(() => readList(bad, [1, 2, 3]));
   assert.throws(() => readList([1], [1, 2], 2));
 });
+
+test('requests out of turn cannot put off an absent seat', () => {
+  const t = setup({ turnSeconds: 0 });
+  t.run('start', 'a');
+  t.edit(room => { room.tableGame.absent = ['a']; });
+  t.act('b', 'shout', -1);
+  assert.equal(t.state.wakeAt, 1900);
+  t.at(1500); t.act('b', 'shout', -1);
+  assert.equal(t.state.wakeAt, 1900);
+  t.at(1800); t.act('b');
+  assert.equal(t.state.wakeAt, 1900);
+  t.at(1900); t.run('advance', '');
+  assert.equal(t.state.stage, 'shown');
+});

@@ -189,11 +189,13 @@ export function createTableExecutor<View, Hand, Secret, Specs extends OptionSpec
   }
 
   /** Decides when the server has to come back without a player's request. */
-  function schedule(state: State) {
+  function schedule(state: State, before?: { step: number; wakeAt?: number }) {
     if (state.phase === 'finished') { state.endsAt = state.wakeAt = undefined; return; }
     if (!state.turnIds.length) return;
     const waiting = state.turnIds.some(id => state.absent.includes(id));
-    const absentAt = waiting ? clock() + ABSENT_DELAY : undefined;
+    // Within the same decision an absent seat keeps its moment, so that requests out of turn cannot put it off.
+    const kept = before?.step === state.step ? before.wakeAt ?? Infinity : Infinity;
+    const absentAt = waiting ? Math.min(clock() + ABSENT_DELAY, kept) : undefined;
     state.wakeAt = absentAt === undefined ? state.endsAt : Math.min(absentAt, state.endsAt ?? Infinity);
   }
 
@@ -249,8 +251,9 @@ export function createTableExecutor<View, Hand, Secret, Specs extends OptionSpec
           if (step !== state.step) throw new Error('최신 게임 상태를 확인해 주세요.');
           if (!state.turnIds.includes(actor)) throw new Error('내 차례에 진행할 수 있어요.');
         }
+        const before = { step: state.step, wakeAt: state.wakeAt };
         game.act(open(state), seat, action);
-        schedule(state);
+        schedule(state, before);
       },
     },
   });
