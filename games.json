@@ -38,6 +38,7 @@
     "id": "yacht",
     "family": "table",
     "players": [
+      1,
       2,
       3,
       4,
