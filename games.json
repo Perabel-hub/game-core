@@ -1,0 +1,98 @@
+[
+  {
+    "id": "gomoku",
+    "family": "gomoku",
+    "players": [
+      2
+    ]
+  },
+  {
+    "id": "go",
+    "family": "board",
+    "players": [
+      2
+    ]
+  },
+  {
+    "id": "janggi",
+    "family": "board",
+    "players": [
+      2
+    ]
+  },
+  {
+    "id": "chess",
+    "family": "board",
+    "players": [
+      2
+    ]
+  },
+  {
+    "id": "othello",
+    "family": "board",
+    "players": [
+      2
+    ]
+  },
+  {
+    "id": "yacht",
+    "family": "table",
+    "players": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "skullking",
+    "family": "table",
+    "players": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "id": "tichu",
+    "family": "table",
+    "players": [
+      4
+    ]
+  },
+  {
+    "id": "mahjong",
+    "family": "table",
+    "players": [
+      4
+    ]
+  },
+  {
+    "id": "yutnori",
+    "family": "table",
+    "players": [
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "mighty",
+    "family": "table",
+    "players": [
+      5
+    ]
+  },
+  {
+    "id": "quoridor",
+    "family": "table",
+    "players": [
+      2,
+      4
+    ]
+  }
+]
