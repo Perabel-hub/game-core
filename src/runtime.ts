@@ -27,10 +27,17 @@ export async function runWorker<Room extends RoomBase>(
     waitOnFirstConnect: true, maxReconnectAttempts: -1, reconnectTimeWait: 1000, timeout: 3000,
   });
   const codec = JSONCodec<GameRequest<Room> | GameReply<Room>>();
+  // Separate subject: probes must never run gameplay commands.
+  const probe = connection.subscribe(subject.replace(/\.command$/, '.health'), {
+    queue, callback(error, message) {
+      if (!error && !stopping && connected)
+        message.respond(Buffer.from(JSON.stringify({ type, protocol: 1 })));
+    },
+  });
   const subscription = connection.subscribe(subject, { queue });
   let connected = true, stopping = false;
   const health = createServer((_request, response) => {
-    const ready = connected && !stopping && !connection.isClosed() && !subscription.isClosed();
+    const ready = connected && !stopping && !connection.isClosed() && !subscription.isClosed() && !probe.isClosed();
     response.writeHead(ready ? 200 : 503, { 'Content-Type': 'application/json' });
     response.end(JSON.stringify({ service: type + '-server', ready }));
   });
