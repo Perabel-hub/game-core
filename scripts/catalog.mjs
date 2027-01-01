@@ -7,7 +7,7 @@ const games = JSON.parse(readFileSync(new URL('../games.json', import.meta.url),
 const ids = new Set();
 for (const {id,family,players} of games) {
   if (!/^[a-z][a-z0-9-]*$/.test(id) || ids.has(id) || !['gomoku','board','table'].includes(family) ||
-      !players.length || players.some((n,i)=>!Number.isInteger(n)||n<2||n>16||(i && n<=players[i-1])))
+      !players.length || players.some((n,i)=>!Number.isInteger(n)||n<1||n>16||(i && n<=players[i-1])))
     throw Error('Invalid manifest entry: '+id);
   ids.add(id);
 }
